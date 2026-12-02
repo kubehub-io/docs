@@ -99,7 +99,9 @@ kubectl describe hubgatewayprofile <name>
 
 When the profile is ready, its status reports that the endpoint, gateway, and certificate are configured.
 
-When the profile is ready, configure a standard Gateway API route, such as an `HTTPRoute` or `TLSRoute`, for each application. Set the route's `parentRefs` to the gateway created for the profile.
+After the profile is fully provisioned, your main interaction shifts to the native Kubernetes Gateway that Kubehub created. That gateway is a standard Gateway API resource backed by Cilium, so you manage apps through it rather than through the profile. You can attach as many `HTTPRoute` resources to the gateway as you want.
+
+To attach an app, configure a standard Gateway API HttpRoute, and set the route's `parentRefs` to the gateway created for the profile.
 
 ## What Kubehub manages
 
