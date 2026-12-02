@@ -1,10 +1,15 @@
 ---
 title: Expose an App with HubHttpRoute
+linkTitle: HubHttpRoute
 type: docs
-weight: 4
+weight: 1
+aliases:
+  - /use_hubhttproute/
 ---
 
 Expose an HTTP service to the public internet without configuring an ingress controller, DNS records, or TLS certificates yourself. Kubehub assigns the route a trusted HTTPS URL in the form `https://<name>-<random>.mykube.app`.
+
+This is the simple, proxy-based option. For exposure that bypasses the Kubehub proxy and goes directly through your own network, see [HubGatewayProfile](/expose/hubgatewayprofile/). For a gateway, certificate, and DNS records that you manage yourself, see [Self-Managed Gateway](/expose/self_managed_gateway/). To compare all options, see [Expose Apps](/expose/).
 
 ## Before you begin
 
@@ -135,7 +140,7 @@ Expected behavior: requests to `/api` and `/api/...` are sent to the referenced 
 
 ## Configure a custom domain
 
-Set `.spec.customDomainName` to your domain, then follow [Bring Your Own Domain](./bring_your_own_domain.md) to configure it with Cloudflare, AWS CloudFront, Azure Front Door, or another supported provider.
+Set `.spec.customDomainName` to your domain, then follow [Bring Your Own Domain](/bring_your_own_domain/) to configure it with Cloudflare, AWS CloudFront, Azure Front Door, or another supported provider.
 
 ## How HubHttpRoute works
 
@@ -144,7 +149,7 @@ Set `.spec.customDomainName` to your domain, then follow [Bring Your Own Domain]
 - You do not specify a `parentRef`. Kubehub manages the parent for you.
 - You do not specify a hostname. Kubehub allocates one from the `mykube.app` domain.
 
-The `backendRefs` section identifies the service and port that receive matching requests. Kubehub handles public DNS and a trusted TLS certificate for the generated hostname.
+The `backendRefs` section identifies the service and port that receive matching requests. Kubehub handles public DNS and a trusted TLS certificate for the generated hostname. Traffic reaches your app through Kubehub's public proxy, so no public IP or port forwarding is needed on your network.
 
 ## Troubleshoot a route
 

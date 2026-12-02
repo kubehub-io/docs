@@ -1,12 +1,17 @@
 ---
 title: Expose Apps with HubGatewayProfile
+linkTitle: HubGatewayProfile
 type: docs
-weight: 4
+weight: 2
+aliases:
+  - /use_hubgatewayprofile/
 ---
 
 [Gateway API](https://gateway-api.sigs.k8s.io/) defines how Kubernetes applications receive network traffic. Kubehub uses Cilium to implement Gateway API and provides a `HubGatewayProfile` to configure the network endpoint, DNS, and TLS for your cluster.
 
-Use a `HubGatewayProfile` when you want to expose apps through your own network instead of Kubehub's public proxy. It is separate from `HubHttpRoute`, which is the simple public-proxy option; a `HubHttpRoute` cannot attach to a `HubGatewayProfile`. For a profile, configure your apps with the appropriate Gateway API route for the gateway.
+Use a `HubGatewayProfile` when you want to expose apps through your own network instead of Kubehub's public proxy. It is separate from [`HubHttpRoute`](/expose/hubhttproute/), which is the simple public-proxy option; a `HubHttpRoute` cannot attach to a `HubGatewayProfile`. For a profile, configure your apps with the appropriate Gateway API route for the gateway.
+
+If you need your own domain, your own certificate issuer, or custom listeners, use a [Self-Managed Gateway](/expose/self_managed_gateway/) instead.
 
 ## Choose an endpoint
 
@@ -104,48 +109,13 @@ When the profile is ready, configure a standard Gateway API route, such as an `H
 - Let's Encrypt issues a trusted wildcard TLS certificate.
 - You can attach multiple application routes to the gateway.
 
+Kubehub does not proxy traffic for this gateway. Requests go from your network directly to the gateway endpoint, so the availability of your apps depends on your own network and nodes, not on a connection to Kubehub's cloud.
+
 Kubehub does not provide application authentication. If an app is reachable through an `Internet` profile, protect the app with its own authentication or authorization.
 
 ## Use your own domain
 
-Unlike `HubHttpRoute`, a `HubGatewayProfile` does not configure a custom-domain listener for you. To use your own domain, configure the certificate and Gateway listener yourself:
-
-1. Configure a cert-manager `ClusterIssuer`.
-   - Kubehub provides `kubehub-letsencrypt-prod`, which you can use unless you need a different issuer.
-   - Follow the [cert-manager DNS-01 provider documentation](https://cert-manager.io/docs/configuration/acme/dns01/) to choose a DNS provider.
-   - Create a secret containing the credentials for your DNS provider.
-   - Configure a DNS-01 solver with those credentials. DNS-01 is recommended because HTTP-01 requires port 80 to be reachable.
-
-   For example, the following solver configuration supports Route 53 and Cloudflare:
-
-```yaml
-spec:
-  acme:
-    solvers:
-    - dns01:
-        route53:
-          accessKeyIDSecretRef:
-            key: access-key-id
-            name: route53-cred
-          region: us-west-2
-          secretAccessKeySecretRef:
-            key: secret-access-key
-            name: route53-cred
-      selector:
-        dnsZones:
-        - myaws.domain.com
-    - dns01:
-        cloudflare:
-          apiTokenSecretRef:
-            key: api-token
-            name: cloudflare-api-token-secret
-      selector:
-        dnsZones:
-        - mycloudflare.domain.com
-```
-
-2. Configure a Gateway listener or `ListenerSet` for your domain and certificate.
-3. Attach an `HTTPRoute` or `TLSRoute` to the listener by setting its `parentRefs`.
+A `HubGatewayProfile` uses a Kubehub wildcard hostname and a Kubehub-managed certificate. It does not configure a custom-domain listener for you. If you need your own domain, your own certificate issuer, or custom listeners, use a [Self-Managed Gateway](/expose/self_managed_gateway/) instead.
 
 ## Troubleshoot
 
