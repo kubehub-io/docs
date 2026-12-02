@@ -40,7 +40,10 @@ Once your node is onboarded, your cluster is alive. Now you can:
 
 Got an app you want to share? Choose the exposure method that fits your experience and network:
 
-- **Use [HubHttpRoute](/use_hubhttproute/) for the easy option.** It uses Kubehub's public proxy and automatically provides a public HTTPS URL. You can create it with minimal networking knowledge and start using it right away.
-- **Use [HubGatewayProfile](/use_hubgatewayprofile/) for advanced setups.** It exposes apps directly through your own network, without relying on Kubehub's public proxy. It is a separate option from `HubHttpRoute`; a `HubHttpRoute` cannot attach to a `HubGatewayProfile`.
+- **Use [HubHttpRoute](/expose/hubhttproute/) for the easy option.** It uses Kubehub's public proxy and automatically provides a public HTTPS URL. You can create it with minimal networking knowledge and start using it right away.
+- **Use [HubGatewayProfile](/expose/hubgatewayprofile/) for advanced setups.** It exposes apps directly through your own network, without relying on Kubehub's public proxy. It is a separate option from `HubHttpRoute`; a `HubHttpRoute` cannot attach to a `HubGatewayProfile`.
+- **Use a [Self-Managed Gateway](/expose/self_managed_gateway/) for full control.** You create the Gateway, certificate, listeners, and DNS records yourself; Kubehub only provides the cluster.
+
+See [Expose Apps](/expose/) for a side-by-side comparison before you choose.
 
 That's it. From an old laptop to your own personal cloud in a few steps.
