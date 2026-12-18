@@ -9,4 +9,5 @@ Kubehub turns spare hardware into your own personal cloud. Get started with thes
 - [Expose Apps](/expose/) 
 - [Bring Your Own Domain](/bring_your_own_domain/)
 - [Monitoring Your Cluster](/monitoring_cluster/)
+- [Managed Operators](/managed_operator/)
 - [Shell in Portal](/shell_in_portal/)
