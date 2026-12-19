@@ -46,7 +46,7 @@ Because the controller runs on the Kubehub server side, there is no Flux control
 
 > **The managed Flux controllers only support public sources.** A `GitRepository`, `OCIRepository`, `HelmRepository`, or `HelmChart` that references credentials for a private repository — a Secret, a service account, or any other auth mechanism — is rejected and will not be reconciled.
 >
-> If you need private or credential-backed sources, run your own FluxCD installation instead. Installing a second Flux installation alongside the managed operators in the same cluster is not supported.
+> If you need private or credential-backed sources, run your own FluxCD installation instead. See [Parallel installation](#parallel-installation) for running both side by side.
 
 ## Controller configuration
 
@@ -82,7 +82,7 @@ You use the addons that Kubehub provides. Configure only the fields that the add
 
 Do not:
 
-- Install Flux or the Flux Operator in your cluster.
+- Install Flux or the Flux Operator in your cluster unless you are setting up a [parallel installation](#parallel-installation).
 - Run `flux bootstrap`.
 - Delete or modify Flux resources that Kubehub manages.
 - Try to disable Flux through the cluster API.
@@ -117,7 +117,26 @@ That is expected. The Flux controller runs on the Kubehub server side. Do not in
 
 **You want to use Flux for your own applications**
 
-Flux here is the platform's managed addon delivery controller, not a user-facing GitOps service. Installing a second Flux installation in the same cluster is not supported.
+Flux here is the platform's managed addon delivery controller, not a user-facing GitOps service. You can still run your own Flux installation alongside it. See [Parallel installation](#parallel-installation).
+
+
+## Parallel installation
+
+In rare cases, the managed Flux operator does not work for what you need. Flux supports running two installations side by side, so you can run your own alongside the managed one, but you must configure them correctly first.
+
+1. Configure the managed FluxCD operator with the label selector `sharding.fluxcd.io/key=kubehub-fluxcd`, then wait at least 5 minutes for it to take effect. The managed controllers then reconcile only resources with this label. Every Flux resource the platform manages already carries it.
+
+   ```yaml
+   apiVersion: v1
+   kind: ConfigMap
+   metadata:
+     name: managedcontroller-fluxcd
+     namespace: kube-system
+   data:
+     GlobalLabelSelector: sharding.fluxcd.io/key=kubehub-fluxcd
+   ```
+
+2. Install your own FluxCD and let it process the rest of your Flux resources.
 
 ## Learn more
 
