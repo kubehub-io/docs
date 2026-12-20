@@ -29,12 +29,12 @@ When you enable monitoring, Kubehub adds these components to your cluster:
 
 ### Logs
 
-| Job name | What it collects | How to enable | Collector |
-|---|---|---|---|
-| `pod-logs` | Application logs from your pods | Annotate your pod with `logging.kubehub.io/enabled: "true"` | Alloy Node Collector |
-| `systemd-logs` | System logs from `kubelet` and `containerd` only | Automatic | Alloy Node Collector |
-| `kubernetes-events` | Kubernetes event objects (pod scheduling, restarts, etc.) | Automatic | Alloy Cluster Collector |
-| `kubernetes-auditlogs` | API server audit logs | Automatic | Kubehub platform |
+| Job name              | What it collects                                          | How to enable                                               | Collector               |
+| --------------------- | --------------------------------------------------------- | ----------------------------------------------------------- | ----------------------- |
+| `pod-logs`            | Application logs from your pods                           | Annotate your pod with `logging.kubehub.io/enabled: "true"` | Alloy Node Collector    |
+| `systemd-logs`        | System logs from `kubelet` and `containerd` only          | Automatic                                                   | Alloy Node Collector    |
+| `kubernetes-events`   | Kubernetes event objects (pod scheduling, restarts, etc.) | Automatic                                                   | Alloy Cluster Collector |
+| `kubernetes-auditlog` | API server audit logs (read is ignored except for secrets)| Automatic                                                   | Kubehub platform        |
 
 ### Metrics
 
@@ -44,6 +44,7 @@ When you enable monitoring, Kubehub adds these components to your cluster:
 | `kubelet-metrics` | Kubelet performance and health data | Automatic | Alloy Node Collector |
 | `cadvisor-metrics` | Container-level resource usage (CPU, memory, network) | Automatic | Alloy Node Collector |
 | `kube-state-metrics` | Kubernetes object state (deployments, pods, nodes, etc.) | Automatic | Alloy Cluster Collector |
+| `apiserver-metrics` | kube-apiserver metrics, mostly on requests  | Automatic | Alloy Cluster Collector |
 
 ### Enabling pod-level collection
 
